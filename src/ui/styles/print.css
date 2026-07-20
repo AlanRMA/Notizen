@@ -1,0 +1,210 @@
+.notizen-print-only {
+  display: none;
+}
+
+/* Root de export: fora da vista na tela; só aparece no @media print. */
+.notizen-print-root {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: -12000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 14mm 15mm 16mm;
+  }
+
+  :root.notizen-exporting-pdf,
+  :root.notizen-exporting-pdf body {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #242421 !important;
+    background: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Esconde toda a app; só o root de print. */
+  :root.notizen-exporting-pdf body > *:not(.notizen-print-root) {
+    display: none !important;
+  }
+
+  :root.notizen-exporting-pdf .notizen-print-root {
+    position: static !important;
+    z-index: auto !important;
+    top: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    color: #242421 !important;
+    background: #fff !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-frame {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    transform: scale(var(--notizen-pdf-scale, 1));
+    transform-origin: top left;
+  }
+
+  .notizen-exporting-pdf .notizen-print-paper-stack {
+    position: relative !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root .text-paper,
+  .notizen-exporting-pdf .notizen-print-root .text-paper.notizen-print-source {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    top: auto !important;
+    left: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #242421 !important;
+    overflow: visible !important;
+    transform: none !important;
+    pointer-events: none !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root .text-paper::before,
+  .notizen-exporting-pdf .notizen-print-root .text-paper::after {
+    display: none !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-drawing-overlay {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-drawing-overlay svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-only {
+    display: block !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-page-identity {
+    margin: 0 0 12mm;
+    break-after: avoid-page;
+  }
+
+  .notizen-exporting-pdf .notizen-print-page-icon {
+    margin-bottom: 3mm;
+    font-size: 25pt;
+    line-height: 1;
+  }
+
+  .notizen-exporting-pdf .notizen-print-page-identity h1 {
+    margin: 0;
+    color: #20201e;
+    font-family:
+      Iowan Old Style,
+      Charter,
+      Georgia,
+      serif;
+    font-size: 29pt;
+    font-weight: 680;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root .notizen-prosemirror {
+    min-height: 0 !important;
+    color: #242421 !important;
+    caret-color: transparent !important;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root .notizen-prosemirror,
+  .notizen-exporting-pdf .notizen-print-root .notizen-prosemirror * {
+    color: inherit;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root .notizen-prosemirror a {
+    color: #1a5fb4;
+    text-decoration: underline;
+  }
+
+  .notizen-exporting-pdf .notizen-print-audio {
+    margin: 4mm 0;
+    padding: 3mm 4mm;
+    border: 1px solid #d0cec6;
+    border-radius: 4px;
+    background: #f7f6f2;
+  }
+
+  .notizen-exporting-pdf .notizen-print-audio strong {
+    display: block;
+    margin-bottom: 1mm;
+    font-size: 10pt;
+  }
+
+  .notizen-exporting-pdf .notizen-print-audio a,
+  .notizen-exporting-pdf .notizen-print-audio small {
+    display: block;
+    margin-top: 1.5mm;
+    word-break: break-all;
+    font-size: 9pt;
+    color: #5c5b55;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root img {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root table {
+    break-inside: auto;
+  }
+
+  .notizen-exporting-pdf .notizen-print-root tr,
+  .notizen-exporting-pdf .notizen-print-root .katex-display {
+    break-inside: avoid;
+  }
+
+  .notizen-exporting-pdf input[type='checkbox'] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

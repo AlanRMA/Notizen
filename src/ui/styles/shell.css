@@ -1,0 +1,147 @@
+.app-shell {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  background: var(--app-bg);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-main {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.app-loading {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent 32%
+    ),
+    var(--surface);
+}
+
+.app-loading > img {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  animation: logo-arrive 600ms var(--ease) both;
+}
+
+.app-loading-word {
+  display: grid;
+  margin-top: 18px;
+  text-align: center;
+  animation: fade-up 500ms 100ms var(--ease) both;
+}
+
+.app-loading-word strong {
+  font-family:
+    Iowan Old Style,
+    Charter,
+    Georgia,
+    serif;
+  font-size: 25px;
+  letter-spacing: -0.025em;
+}
+
+.app-loading-word span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app-loading-progress {
+  width: 122px;
+  height: 2px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.app-loading-progress span {
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: loading-slide 1.2s ease-in-out infinite;
+}
+
+.workspace-empty {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--muted);
+  background:
+    radial-gradient(
+      circle at 50% 44%,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 30%
+    ),
+    var(--surface);
+}
+
+.workspace-empty .empty-glyph {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--accent);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.workspace-empty p {
+  max-width: 290px;
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  font-family:
+    Iowan Old Style,
+    Charter,
+    Georgia,
+    serif;
+  font-size: 17px;
+  text-align: center;
+}
+
+@keyframes logo-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.84) rotate(-4deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes loading-slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}

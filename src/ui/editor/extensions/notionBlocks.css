@@ -1,0 +1,516 @@
+/* Widgets markdown: sem molduras desnecessárias — leem como conteúdo normal. */
+
+.notizen-toggle-block,
+.notizen-audio-block,
+.notizen-math-block,
+.notizen-page-link-block,
+.notizen-image-block {
+  --notizen-block-muted: color-mix(in srgb, currentColor 55%, transparent);
+  --notizen-block-surface: color-mix(in srgb, currentColor 5%, transparent);
+  --notizen-block-accent: var(--accent, #5b7cfa);
+  box-sizing: border-box;
+  margin: 0.45rem 0;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+/* —— Lista expansível (toggle) —— */
+.notizen-toggle-block {
+  padding: 0;
+}
+
+.notizen-toggle-summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 0.35rem;
+  list-style: none;
+  min-height: 1.75rem;
+  padding: 0.1rem 0;
+}
+
+.notizen-toggle-summary::-webkit-details-marker {
+  display: none;
+}
+
+.notizen-toggle-chevron {
+  color: var(--notizen-block-muted);
+  display: inline-grid;
+  flex: 0 0 auto;
+  font-size: 0.85em;
+  place-items: center;
+  transform-origin: center;
+  transition: transform 140ms ease;
+  width: 1rem;
+}
+
+.notizen-toggle-block[open] .notizen-toggle-chevron {
+  transform: rotate(90deg);
+}
+
+.notizen-toggle-title {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  flex: 1;
+  font: inherit;
+  font-weight: 600;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+.notizen-toggle-content {
+  margin: 0.15rem 0 0.25rem 1.2rem;
+  padding: 0 0 0 0.15rem;
+}
+
+.notizen-toggle-content > :first-child {
+  margin-top: 0.2rem;
+}
+
+.notizen-toggle-content > :last-child {
+  margin-bottom: 0.2rem;
+}
+
+/* —— Link de página —— */
+.notizen-page-link-block {
+  align-items: center;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.15rem 0;
+}
+
+.notizen-page-link {
+  align-items: center;
+  border-radius: 6px;
+  color: inherit;
+  display: inline-flex;
+  flex: 1;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.25rem;
+  text-decoration: none;
+}
+
+.notizen-page-link:hover,
+.notizen-page-link:focus-visible {
+  background: var(--notizen-block-surface);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.notizen-page-link-icon {
+  color: var(--notizen-block-muted);
+  display: inline-grid;
+  height: 1.4rem;
+  place-items: center;
+  width: 1.4rem;
+}
+
+/* —— Imagem livre (resize + offset) —— */
+.notizen-image-block {
+  position: relative;
+  min-height: 48px;
+  user-select: none;
+}
+
+.notizen-image-frame {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  box-sizing: border-box;
+  cursor: grab;
+  touch-action: none;
+}
+
+.notizen-image-frame:active {
+  cursor: grabbing;
+}
+
+.notizen-image-block .notizen-image,
+.notizen-image-frame .notizen-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.notizen-image-block.is-selected .notizen-image-frame {
+  outline: 1.5px solid color-mix(in srgb, var(--notizen-block-accent) 70%, transparent);
+  outline-offset: 1px;
+}
+
+/* Handle sempre no canto inferior direito da imagem (acompanha width/height). */
+.notizen-image-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--notizen-block-accent);
+  border-radius: 2px;
+  background: #fff;
+  cursor: nwse-resize;
+  touch-action: none;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  transform: translate(35%, 35%);
+}
+
+.notizen-image-block:not(.is-selected) .notizen-image-resize {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notizen-image-block.is-selected .notizen-image-resize {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* —— Áudio (estilo WhatsApp) —— */
+.notizen-audio-block {
+  padding: 0.15rem 0;
+}
+
+.notizen-audio-bubble {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 320px;
+  min-height: 40px;
+  padding: 0.35rem 0.65rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--notizen-block-accent) 12%, transparent);
+}
+
+.notizen-audio-play {
+  display: grid;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--notizen-block-accent);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notizen-audio-trail {
+  position: relative;
+  flex: 1 1 auto;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.notizen-audio-trail-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--notizen-block-accent) 45%, transparent);
+  pointer-events: none;
+}
+
+.notizen-audio-trail-wave {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, currentColor 35%, transparent) 0 2px,
+    transparent 2px 5px
+  );
+  opacity: 0.55;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  pointer-events: none;
+}
+
+.notizen-audio-time {
+  flex: 0 0 auto;
+  min-width: 2.4rem;
+  color: var(--notizen-block-muted);
+  font-size: 0.78em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.notizen-audio-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.2rem 0;
+}
+
+.notizen-audio-symbol {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.notizen-audio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.notizen-audio-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: var(--notizen-block-surface);
+  font-size: 0.86em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notizen-audio-action:hover,
+.notizen-audio-action:focus-visible {
+  background: color-mix(in srgb, var(--notizen-block-accent) 16%, transparent);
+}
+
+.notizen-audio-action.is-danger {
+  color: #fff;
+  background: #c2413a;
+}
+
+.notizen-audio-action.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.notizen-audio-block.is-recording .notizen-audio-symbol {
+  animation: notizen-audio-pulse 1s ease infinite;
+}
+
+@keyframes notizen-audio-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* —— LaTeX —— */
+.notizen-math-block {
+  padding: 0.15rem 0;
+}
+
+.notizen-math-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border: 0;
+  border-radius: 6px;
+  outline: 2px solid color-mix(in srgb, var(--notizen-block-accent) 45%, transparent);
+  color: inherit;
+  background: var(--notizen-block-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+  resize: vertical;
+}
+
+.notizen-math-preview {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.35rem 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  cursor: text;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.notizen-math-preview:hover {
+  background: var(--notizen-block-surface);
+}
+
+.notizen-math-input:focus,
+.notizen-math-input:focus-visible,
+.notizen-toggle-title:focus,
+.notizen-toggle-title:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.notizen-block-empty {
+  color: var(--notizen-block-muted);
+  font-size: 0.9em;
+  margin: 0.35rem 0;
+}
+
+.notizen-block-error {
+  color: #c2413a;
+  font-size: 0.82em;
+  margin: 0.35rem 0 0;
+}
+
+.notizen-visually-hidden {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* —— Tabela: chrome de + / − / alças (overlay no .text-paper) —— */
+.notizen-table-chrome {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.notizen-table-axis {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.notizen-table-add-col,
+.notizen-table-add-row,
+.notizen-table-del-col,
+.notizen-table-del-row,
+.notizen-table-row-handle,
+.notizen-table-col-handle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 6px;
+  color: var(--notizen-block-muted, #888);
+  background: color-mix(in srgb, var(--surface-raised, #fff) 92%, transparent);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.notizen-table-add-col {
+  top: 50%;
+  right: -28px;
+  transform: translateY(-50%);
+}
+
+.notizen-table-del-col {
+  top: calc(50% + 26px);
+  right: -28px;
+  transform: translateY(-50%);
+}
+
+.notizen-table-add-row {
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+}
+
+.notizen-table-del-row {
+  left: calc(50% + 26px);
+  bottom: -28px;
+  transform: translateX(-50%);
+}
+
+.notizen-table-row-handle {
+  left: -28px;
+  cursor: grab;
+  font-size: 12px;
+  letter-spacing: -1px;
+}
+
+.notizen-table-col-handle {
+  top: -28px;
+  cursor: grab;
+  font-size: 12px;
+  letter-spacing: -1px;
+}
+
+.notizen-table-add-col:hover,
+.notizen-table-add-row:hover,
+.notizen-table-del-col:hover,
+.notizen-table-del-row:hover,
+.notizen-table-row-handle:hover,
+.notizen-table-col-handle:hover,
+.notizen-table-add-col:focus-visible,
+.notizen-table-add-row:focus-visible,
+.notizen-table-del-col:focus-visible,
+.notizen-table-del-row:focus-visible {
+  color: inherit;
+  border-color: color-mix(in srgb, var(--notizen-block-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--notizen-block-accent) 12%, transparent);
+}
+
+.notizen-table-row-handle:active,
+.notizen-table-col-handle:active {
+  cursor: grabbing;
+}
+
+/* Resize de coluna (TipTap columnResizing) */
+.notizen-prosemirror .column-resize-handle {
+  pointer-events: none;
+}
+
+.notizen-prosemirror.resize-cursor {
+  cursor: col-resize;
+}
+
+@media (pointer: coarse) {
+  .notizen-audio-play,
+  .notizen-audio-action,
+  .notizen-table-add-col,
+  .notizen-table-add-row,
+  .notizen-table-del-col,
+  .notizen-table-del-row,
+  .notizen-table-row-handle,
+  .notizen-table-col-handle,
+  .notizen-image-resize {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .notizen-table-add-col,
+  .notizen-table-del-col {
+    right: -44px;
+  }
+
+  .notizen-table-add-row,
+  .notizen-table-del-row {
+    bottom: -44px;
+  }
+
+  .notizen-table-row-handle {
+    left: -44px;
+  }
+
+  .notizen-table-col-handle {
+    top: -44px;
+  }
+}

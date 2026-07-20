@@ -1,0 +1,240 @@
+@import './shell.css';
+@import './sidebar.css';
+@import './workspace.css';
+@import './editor.css';
+@import './overlays.css';
+@import './print.css';
+
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  background: var(--app-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --app-bg: #e9e7e0;
+  --sidebar-bg: #eeece6;
+  --surface: #f8f7f3;
+  --surface-raised: #fffefa;
+  --paper: #fffefa;
+  --ink: #252521;
+  --ink-soft: #51514b;
+  --muted: #6f6e67;
+  --faint: #929087;
+  --line: rgb(47 46 40 / 10%);
+  --line-strong: rgb(47 46 40 / 17%);
+  --accent: #6859d4;
+  --accent-soft: #ebe8ff;
+  --accent-ink: #4d40ac;
+  --danger: #c84e46;
+  --danger-soft: #fce9e6;
+  --on-accent: #fff;
+  --on-danger: #fff;
+  --shadow-sm: 0 1px 2px rgb(35 34 30 / 5%), 0 5px 18px rgb(35 34 30 / 4%);
+  --shadow-md: 0 14px 48px rgb(32 31 27 / 12%), 0 2px 8px rgb(32 31 27 / 7%);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --app-bg: #111110;
+  --sidebar-bg: #181817;
+  --surface: #20201e;
+  --surface-raised: #272724;
+  --paper: #22221f;
+  --ink: #eeece5;
+  --ink-soft: #c5c2b9;
+  --muted: #aaa79e;
+  --faint: #817e77;
+  --line: rgb(255 254 248 / 8%);
+  --line-strong: rgb(255 254 248 / 14%);
+  --accent: #9b90f1;
+  --accent-soft: #302d4a;
+  --accent-ink: #c1b9ff;
+  --danger: #e67770;
+  --danger-soft: #482725;
+  --on-accent: #1d1938;
+  --on-danger: #2b1110;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 16%), 0 5px 18px rgb(0 0 0 / 12%);
+  --shadow-md: 0 16px 52px rgb(0 0 0 / 35%), 0 2px 8px rgb(0 0 0 / 24%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  min-height: 480px;
+  user-select: none;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+button,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+[contenteditable='true']:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 32px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  background-clip: padding-box;
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background 140ms ease,
+    transform 140ms var(--ease);
+}
+
+.icon-button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.icon-button:active {
+  transform: scale(0.94);
+}
+
+.icon-button.small {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    transform 140ms var(--ease),
+    box-shadow 140ms ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button-primary {
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.button-primary:hover {
+  background: color-mix(in srgb, var(--accent) 90%, black);
+}
+
+.button-quiet {
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+}
+
+.button-quiet:hover {
+  background: var(--surface);
+}
+
+.button-danger {
+  color: var(--on-danger);
+  background: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only,
+.notizen-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .button {
+    min-height: 44px;
+  }
+}
